@@ -25,7 +25,7 @@ export async function handleStripeCancelSubscription(event: Stripe.CustomerSubsc
     });
 
     const { data, error } = await resend.emails.send({
-        from: 'Acme <me@zenilton.dev>',
+        from: 'Acme <onboarding@resend.dev>',
         to: [userEmail],
         subject: 'Assinatura cancelada com sucesso',
         text: 'Assinatura cancelada com sucesso'
