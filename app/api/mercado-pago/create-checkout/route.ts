@@ -14,6 +14,7 @@ export async function POST(req: NextRequest) {
                 external_reference: testeId, // id do usuário
                 metadata: {
                     testeId,
+                    userEmail
                 },
                 ...(userEmail && { payer: { email: userEmail } }),
                 items: [
