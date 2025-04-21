@@ -2,7 +2,9 @@ import resend from "@/app/lib/resend";
 import { PaymentResponse } from "mercadopago/dist/clients/payment/commonTypes";
 
 export async function handleMercadoPagoPayment(paymentData: PaymentResponse) {
+    
     const metadata = paymentData.metadata;
+    console.log(JSON.stringify(paymentData));
     const userEmail = metadata.user_mail;
     const testeId = metadata.teste_id;
     console.log("PAGAMENTO COM SUCESSO", { userEmail, testeId, paymentData })
