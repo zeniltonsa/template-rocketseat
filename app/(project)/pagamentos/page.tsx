@@ -2,12 +2,6 @@
 
 import useMercadoPago from '@/app/hooks/useMercadoPago';
 import { useStripe } from "@/app/hooks/useStripe";
-import { Metadata } from 'next';
-
-export const metadata: Metadata = {
-    title: "Pagamentos",
-    description: "Pagamentos"
-};
 
 export default function Pagamentos() {
 
