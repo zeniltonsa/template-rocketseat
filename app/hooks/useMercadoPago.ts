@@ -29,10 +29,7 @@ export default function useMercadoPago() {
                 }),
             });
 
-            const data = await response.json();
-
-            console.log(data);
-            
+            const data = await response.json();           
 
             router.push(data.initPoint);
         } catch (error) {
