@@ -1,4 +1,3 @@
-import { metadata } from "@/app/(project)/layout";
 import { auth } from "@/app/lib/auth";
 import stripe from "@/app/lib/stripe";
 import { getOrCreateCustomer } from "@/app/server/stripe/get-customer-id";
