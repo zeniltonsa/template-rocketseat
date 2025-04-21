@@ -8,7 +8,7 @@ export async function handleMercadoPagoPayment(paymentData: PaymentResponse) {
     console.log("PAGAMENTO COM SUCESSO", { userEmail, testeId, paymentData })
 
     const { data, error } = await resend.emails.send({
-        from: 'onboarding@resend.dev',
+        from: 'Acme <me@zenilton.dev>',
         to: [userEmail],
         subject: 'Pagamento realizado com sucesso',
         text: 'Pagamento realizado com sucesso'
@@ -18,5 +18,5 @@ export async function handleMercadoPagoPayment(paymentData: PaymentResponse) {
         console.error(error);
     }
 
-    console.log(data)
+    console.log(data);
 }
