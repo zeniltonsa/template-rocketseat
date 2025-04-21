@@ -45,7 +45,7 @@ export default function Pagamentos() {
                 className="border rounded-md px-1"
                 onClick={() => createMercadoPagoCheckout({
                     testeId: "123",
-                    userEmail: "teste@gmail.com"
+                    userEmail: "zenilton.dev@gmail.com"
                 })}
             >
                 Criar Pagamento Mercado Pago
