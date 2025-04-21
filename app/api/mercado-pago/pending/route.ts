@@ -3,28 +3,23 @@ import { Payment } from "mercadopago";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest) {
-    const { searchParams } = new URL(req.url);
+  const { searchParams } = new URL(req.url);
 
-    const paymentId = searchParams.get("payment_id");
+  const paymentId = searchParams.get("payment_id");
 
-    const testeId = searchParams.get("external_reference");
+  const testeId = searchParams.get("external_reference");
 
-    if (!paymentId || !testeId) {
-        return NextResponse.json(
-            { error: "Payment ID or teste ID not found" },
-            { status: 400 }
-        );
-    }
+  if (!paymentId || !testeId) {
+    return new Response("Payment ID or teste ID not found", { status: 400 });
+  }
 
-    const payment = new Payment(mpClient);
+  const payment = new Payment(mpClient);
 
-    const paymentData = await payment.get({
-        id: paymentId
-    });
+  const paymentData = await payment.get({ id: paymentId })
 
-    if (paymentData.status === "approved" || paymentData.date_approved !== null) {
-        return NextResponse.redirect(new URL(`/success`, req.url));
-    }
+  if (paymentData.status === 'approved' || paymentData.date_approved !== null) {
+    return NextResponse.redirect(new URL('/success', req.url));
+  }
 
-    return NextResponse.redirect(new URL(`/`, req.url));
+  return NextResponse.redirect(new URL('/', req.url));
 }
